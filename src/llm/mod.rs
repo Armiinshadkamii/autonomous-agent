@@ -10,3 +10,6 @@ pub mod llama_cpp;
 
 pub mod factory;
 pub use factory::create_provider;
+
+pub mod helpers;
+pub use helpers::append_history;

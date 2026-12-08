@@ -1,3 +1,5 @@
+use std::fmt::write;
+
 #[derive(serde::Serialize)]
 pub struct Message {
     pub role: String,
@@ -19,7 +21,7 @@ pub struct LlmResponse {
     pub content: String,
     pub prompt_tokens: u32,
     pub completion_tokens: u32,
-    pub total_tokens: u32
+    pub total_tokens: u32,
 }
 
 #[derive(Debug)]
@@ -27,6 +29,13 @@ pub enum LlmError {
     Connection(String),
     Request(String),
     InvalidResponse(String),
+    Io(std::io::Error),
+}
+
+impl From<std::io::Error> for LlmError {
+    fn from(error: std::io::Error) -> Self {
+        LlmError::Io(error)
+    }
 }
 
 impl std::fmt::Display for LlmError {
@@ -35,6 +44,7 @@ impl std::fmt::Display for LlmError {
             LlmError::Connection(msg) => write!(f, "Connection error: {}", msg),
             LlmError::Request(msg) => write!(f, "Request error: {}", msg),
             LlmError::InvalidResponse(msg) => write!(f, "Invalid response: {}", msg),
+            LlmError::Io(error) => write!(f, "I/O error: {}", error),
         }
     }
 }

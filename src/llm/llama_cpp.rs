@@ -23,7 +23,7 @@ impl LlamaCppProvider {
 impl LlmProvider for LlamaCppProvider {
     async fn generate(
         &self,
-        messages: Vec<Message>,
+        messages: &[Message],
         settings: GenerationSettings,
     ) -> Result<LlmResponse, LlmError> {
         let request = self

@@ -6,7 +6,7 @@ use super::{GenerationSettings, LlmError, LlmResponse, Message};
 pub trait LlmProvider {
     async fn generate(
         &self,
-        messages: Vec<Message>,
+        messages: &[Message],
         settings: GenerationSettings,
     ) -> Result<LlmResponse, LlmError>;
 }
